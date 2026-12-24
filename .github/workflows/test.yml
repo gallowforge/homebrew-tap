@@ -31,7 +31,9 @@ jobs:
       - name: style, audit, install and test
         run: scripts/check.sh
 
-  # The script that writes the formulas must settle: a second run changes nothing.
+  # The script that writes the formulas must settle: a second run changes nothing. And for
+  # a version the tap already has, this machine must build bottles with the very checksums
+  # the formula names; only a newer release may change a formula here.
   generator:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -41,7 +43,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/update-formulas.py
+          python3 scripts/update-formulas.py | tee first.log
+          if grep 'rewritten' first.log; then exit 1; fi
           sha256sum Formula/*.rb > first.sums
           python3 scripts/update-formulas.py | tee second.log
           sha256sum --check first.sums
