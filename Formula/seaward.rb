@@ -6,32 +6,32 @@ class Seaward < Formula
   license "MIT"
 
   bottle do
-    root_url "https://github.com/gallowforge/homebrew-tap/releases/download/seaward-0.1.2"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur: "a1f82b857d20551da2d784c7f4e9e3867ca6ae9e1e1cf80fc1b8c5fa98dd32e0"
-    sha256 cellar: :any_skip_relocation, big_sur:       "6d616e471383847df3841d36a92282338b5aa86df470e69fc3530d6bef1a5350"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "8e98f7db759e1db1ab0df5c84e5f1c8aa5f20d47cb06da93ef33cc8e306c754e"
-    sha256 cellar: :any_skip_relocation, x86_64_linux:  "259ed05342152b6623053079e17c237855f218fcecf8acadd8d5886835db1bfb"
+    root_url "https://github.com/gallowforge/homebrew-tap/releases/download/seaward-0.1.3"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "1f6ed20bc9feda767da137be340257005f1992ca15967d2dc487984e6fca34fc"
+    sha256 cellar: :any_skip_relocation, big_sur:       "3d6cefc0b0c85fb2d6bc27c6cb85be5f206ef44d294546574efab1ad3af97146"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "14671576b711aa9fe6c3970490330c3ec0e50b798c3c9999f586fa5d7fa861bb"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "dd1789fb5d3fe0959968c1c3faf2f86ef2a6ba28aae309b8372d205fb7acabae"
   end
 
   on_macos do
     on_arm do
-      url "https://github.com/gallowforge/seaward/releases/download/v0.1.2/seaward-darwin-arm64"
-      sha256 "e96781002ee6068007a63544f9cd4f3619e47725d4064d46c4aee1c938c9715c"
+      url "https://github.com/gallowforge/seaward/releases/download/v0.1.3/seaward-darwin-arm64"
+      sha256 "2f9c8a8554482df7575276e1f9e189f6c5548e4f51a4832da4fc7455fbeedee8"
     end
     on_intel do
-      url "https://github.com/gallowforge/seaward/releases/download/v0.1.2/seaward-darwin-amd64"
-      sha256 "45e225f26725ee64a9eacf3c1d6358cc0334f06c67f10f6a0082548834b5bbbf"
+      url "https://github.com/gallowforge/seaward/releases/download/v0.1.3/seaward-darwin-amd64"
+      sha256 "6de94ceb91b560412e53f03d2333873c208623dd3c66eee10bfcfc0dfadc15c1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/gallowforge/seaward/releases/download/v0.1.2/seaward-linux-arm64"
-      sha256 "dc7f5fa66e48291369755a132a615c1aa41a5fbde748fde11169406db017a4c2"
+      url "https://github.com/gallowforge/seaward/releases/download/v0.1.3/seaward-linux-arm64"
+      sha256 "19fc07a0ed5dba0fd82c119f5aef556c53cbc6cea714dd2d28d07b77f91e882d"
     end
     on_intel do
-      url "https://github.com/gallowforge/seaward/releases/download/v0.1.2/seaward-linux-amd64"
-      sha256 "4ec9db0d32a8cd49f9bafe7c963a84e4a93fe817ddd1ffaac6de5678505bb990"
+      url "https://github.com/gallowforge/seaward/releases/download/v0.1.3/seaward-linux-amd64"
+      sha256 "935964673d8594d037b4b161fe45dbce269036f430832fc0d07e3cf62fbbd727"
     end
   end
 
