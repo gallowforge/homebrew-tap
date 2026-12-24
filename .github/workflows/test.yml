@@ -1,0 +1,64 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The job that decides: style, audit, then a real install and `brew test` of every formula,
+  # on amd64 and on arm64.
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      # Checks this repository out as the tap gallowforge/tap, so no checkout step is needed.
+      - uses: Homebrew/actions/setup-homebrew@main
+        with:
+          token: ${{ github.token }}
+      - name: style, audit, install and test
+        run: scripts/check.sh
+
+  # The script that writes the formulas must settle: a second run changes nothing.
+  generator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: a second run changes nothing
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update-formulas.py
+          sha256sum Formula/*.rb > first.sums
+          python3 scripts/update-formulas.py | tee second.log
+          sha256sum --check first.sums
+          if grep -v 'already current' second.log; then exit 1; fi
+
+  # The same install on macOS. It may fail without failing the run, because a macOS
+  # machine is not always free; the Linux job above is the one that decides. The update
+  # workflow does not wait for it.
+  # (Not while the repository is private: macOS minutes count tenfold there.)
+  macos:
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+        with:
+          token: ${{ github.token }}
+      - name: install and test
+        run: scripts/check.sh install
