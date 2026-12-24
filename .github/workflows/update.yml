@@ -35,8 +35,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
 
-  # Only when something is behind: write the formulas, prove them with a real install,
-  # and only then commit. A formula that fails is never published.
+  # Only when something is behind: write the formulas, publish their bottles, prove both
+  # with a real install, and only then commit. A formula that fails is never committed.
   publish:
     needs: look
     if: needs.look.outputs.changed == 'true'
@@ -50,11 +50,16 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@main
         with:
           token: ${{ github.token }}
-      - name: write the formulas
+      - name: write the formulas and build their bottles
         id: generate
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/update-formulas.py
+        run: python3 scripts/update-formulas.py --bottles "$RUNNER_TEMP/bottles"
+      # The bottles go up first, because the install below fetches them as a user would.
+      - name: publish the bottles as a release of this tap
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish-bottles.sh "$RUNNER_TEMP/bottles"
       - name: style, audit, install and test
         run: scripts/check.sh
       - name: commit and push

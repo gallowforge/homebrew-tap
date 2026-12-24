@@ -5,6 +5,14 @@ class Seaward < Formula
   homepage "https://gallowforge.dev/seaward/"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/gallowforge/homebrew-tap/releases/download/seaward-0.1.2"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "a1f82b857d20551da2d784c7f4e9e3867ca6ae9e1e1cf80fc1b8c5fa98dd32e0"
+    sha256 cellar: :any_skip_relocation, big_sur:       "6d616e471383847df3841d36a92282338b5aa86df470e69fc3530d6bef1a5350"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "8e98f7db759e1db1ab0df5c84e5f1c8aa5f20d47cb06da93ef33cc8e306c754e"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "259ed05342152b6623053079e17c237855f218fcecf8acadd8d5886835db1bfb"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/gallowforge/seaward/releases/download/v0.1.2/seaward-darwin-arm64"

@@ -7,6 +7,12 @@ class Vesper < Formula
   sha256 "33c6fdaf76fd73d046b5e93834e7a8c439728eaa9265ddc748b070503595fadf"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/gallowforge/homebrew-tap/releases/download/vesper-3.0.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "1a1f46892923143eef8df75ef1ab86cfa71418bbf19253eb3a6c435a77071187"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "94226c6a1f25bc53afd2b85a617fbd3f22b88b5176c83de172adb49a803fde46"
+  end
+
   depends_on :linux
 
   on_linux do
