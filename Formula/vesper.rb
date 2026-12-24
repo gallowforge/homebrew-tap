@@ -3,22 +3,22 @@
 class Vesper < Formula
   desc "Read-only dashboard for a Linux home server: services, backups and alerts"
   homepage "https://gallowforge.dev/vesper/"
-  url "https://github.com/gallowforge/vesper/releases/download/v3.0.0/vesper-linux-amd64"
-  sha256 "33c6fdaf76fd73d046b5e93834e7a8c439728eaa9265ddc748b070503595fadf"
+  url "https://github.com/gallowforge/vesper/releases/download/v3.0.1/vesper-linux-amd64"
+  sha256 "ee18ce0c71704b177ad5f01d820b759a5bd09ae63c7e8435921d2486ca92d014"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/gallowforge/homebrew-tap/releases/download/vesper-3.0.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "1a1f46892923143eef8df75ef1ab86cfa71418bbf19253eb3a6c435a77071187"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "94226c6a1f25bc53afd2b85a617fbd3f22b88b5176c83de172adb49a803fde46"
+    root_url "https://github.com/gallowforge/homebrew-tap/releases/download/vesper-3.0.1"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "4c54d77dec197442328942d3a0a9801d1fa0b06768886afdfebfa1039c1980df"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "394e0d141c25a552f5e1cc9a199fa5b46b57423f5caeb41ab45210282bed72d9"
   end
 
   depends_on :linux
 
   on_linux do
     on_arm do
-      url "https://github.com/gallowforge/vesper/releases/download/v3.0.0/vesper-linux-arm64"
-      sha256 "c95a51ba8c5fca530e55e71cdcc0e6a6b5007f4f4e2b3aa3595108115d70de3f"
+      url "https://github.com/gallowforge/vesper/releases/download/v3.0.1/vesper-linux-arm64"
+      sha256 "5d49af97305a9869c71ba91f3359f25a4b6a5bfac259e7f4b5444e92236fdb6d"
     end
   end
 
