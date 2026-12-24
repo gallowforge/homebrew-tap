@@ -1,0 +1,81 @@
+name: update
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-${{ github.ref }}
+
+jobs:
+  # Quick and cheap: is any formula behind its tool's latest release?
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      changed: ${{ steps.generate.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: compare the formulas with the latest releases
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update-formulas.py
+      # GitHub pauses a schedule in a public repository that has seen no activity for
+      # 60 days. Enabling the workflow again on every run keeps the schedule alive.
+      - name: keep the schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+
+  # Only when something is behind: write the formulas, prove them with a real install,
+  # and only then commit. A formula that fails is never published.
+  publish:
+    needs: look
+    if: needs.look.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      # Checks this repository out as the tap gallowforge/tap.
+      - uses: Homebrew/actions/setup-homebrew@main
+        with:
+          token: ${{ github.token }}
+      - name: write the formulas
+        id: generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update-formulas.py
+      - name: style, audit, install and test
+        run: scripts/check.sh
+      - name: commit and push
+        id: commit
+        env:
+          MESSAGE: ${{ steps.generate.outputs.message }}
+        run: |
+          git add Formula
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MESSAGE"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # A push made with the workflow's own token starts no other workflow, so the test
+      # workflow is started by hand. It runs after the push and cannot hold it back.
+      - name: start the test workflow on the new commit
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run test.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
